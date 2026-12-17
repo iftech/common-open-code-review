@@ -23,7 +23,7 @@ jobs:
       github.event.issue.pull_request
       && github.event.comment.user.type != 'Bot'
       && contains(fromJSON('["gmelodie","vladopajic","richard-ramos","albertosoutullo", "rlve", "moigagoo"]'), github.event.comment.user.login)
-      && (github.event.comment.body == '/review' || startsWith(github.event.comment.body, '/review '))
+      && (github.event.comment.body == 'review' || startsWith(github.event.comment.body, 'review '))
     runs-on: ubuntu-latest
     steps:
       - name: Acknowledge review command
@@ -75,12 +75,12 @@ jobs:
             try {
               const defaultModel = 'max';
               const command = context.payload.comment.body.trim();
-              const match = /^\/review(?: +([A-Za-z0-9._-]+))?$/i.exec(command);
+              const match = /^review(?: +([A-Za-z0-9._-]+))?$/i.exec(command);
               const requestedModel = match && (match[1] || defaultModel).toLowerCase();
               const model = requestedModel && models[requestedModel];
               if (!model) {
                 throw new Error(
-                  `Unsupported model. Use /review MODEL. Supported models: ${Object.keys(models).join(', ')}.`
+                  `Unsupported model. Use review MODEL. Supported models: ${Object.keys(models).join(', ')}.`
                 );
               }
 
